@@ -1,5 +1,158 @@
 [
     {
+        "id": "d47681f5260d3e40",
+        "type": "tab",
+        "label": "Dashboard web",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "650eadb9db814b8e",
+        "type": "mqtt in",
+        "z": "d47681f5260d3e40",
+        "name": "",
+        "topic": "sensor/#",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 80,
+        "wires": [
+            [
+                "e88ef6bc42eb7904",
+                "bfe5aae0b19f2bdc"
+            ]
+        ]
+    },
+    {
+        "id": "e88ef6bc42eb7904",
+        "type": "function",
+        "z": "d47681f5260d3e40",
+        "name": "Format Sensor Data",
+        "func": "\nconst value = Number(msg.payload);\n\nif (!Number.isFinite(value)) {\n    return null;\n}\n\nconst sensorTopic = msg.topic;\n\n// Timestamp dalam format tanggal dan waktu UTC\nconst timestamp = new Date().toLocaleString(\"sv-SE\", {\n    timeZone: \"Asia/Jakarta\"\n}).replace(\" \", \"T\");\n\n// Pesan untuk website (real-time)\nconst wsMessage = {\n    payload: JSON.stringify({\n        topic: sensorTopic,\n        value: value,\n        timestamp: timestamp\n    })\n};\n\n// Pesan untuk database SQLite\nconst safeTopic = sensorTopic.replace(/'/g, \"''\");\nconst safeTimestamp = timestamp.replace(/'/g, \"''\");\n\nconst dbMessage = {\n    topic: `INSERT INTO sensor_readings\n            (timestamp, topic, value)\n            VALUES ('${safeTimestamp}', '${safeTopic}', ${value});`\n};\n\n// Output 1: WebSocket\n// Output 2: SQLite\nreturn [wsMessage, dbMessage];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 80,
+        "wires": [
+            [
+                "0bc5ae7a6ae9a0dd"
+            ],
+            [
+                "cb365fc232b29058"
+            ]
+        ]
+    },
+    {
+        "id": "0bc5ae7a6ae9a0dd",
+        "type": "websocket out",
+        "z": "d47681f5260d3e40",
+        "name": "",
+        "server": "46259d7d70255424",
+        "client": "",
+        "x": 620,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "cb365fc232b29058",
+        "type": "sqlite",
+        "z": "d47681f5260d3e40",
+        "mydb": "8d76b151b8ad1604",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 770,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9de52fe01d53bc17",
+        "type": "debug",
+        "z": "d47681f5260d3e40",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 420,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "bfe5aae0b19f2bdc",
+        "type": "function",
+        "z": "d47681f5260d3e40",
+        "name": "function 1",
+        "func": "const now = Date.now();\nconst key = msg.topic;\n\nconst previous = context.get(key);\n\nif (previous !== undefined) {\n    node.warn({\n        topic: key,\n        interval_ms: now - previous\n    });\n}\n\ncontext.set(key, now);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 160,
+        "wires": [
+            [
+                "9de52fe01d53bc17"
+            ]
+        ]
+    },
+    {
+        "id": "1050b58eff00b8e4",
+        "type": "http in",
+        "z": "d47681f5260d3e40",
+        "name": "",
+        "url": "/api/sensors/csv",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 300,
+        "wires": [
+            [
+                "c795428cc86093a4"
+            ]
+        ]
+    },
+    {
+        "id": "c795428cc86093a4",
+        "type": "function",
+        "z": "d47681f5260d3e40",
+        "name": "Get Sensor History",
+        "func": "\nmsg.topic = `\n    SELECT\n        id,\n        timestamp,\n        topic,\n        value\n    FROM sensor_readings\n    ORDER BY id ASC;\n`;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 210,
+        "y": 360,
+        "wires": [
+            [
+                "3e0dbc591aea0849"
+            ]
+        ]
+    },
+    {
         "id": "3e0dbc591aea0849",
         "type": "sqlite",
         "z": "d47681f5260d3e40",
@@ -16,13 +169,78 @@
         ]
     },
     {
+        "id": "c8f8cce028aead1e",
+        "type": "function",
+        "z": "d47681f5260d3e40",
+        "name": "Convert Database to CSV",
+        "func": "\nconst rows = Array.isArray(msg.payload) ? msg.payload : [];\n\nconst columns = [\"id\", \"timestamp\", \"topic\", \"value\"];\n\nfunction escapeCSV(value) {\n    if (value === null || value === undefined) {\n        return \"\";\n    }\n\n    const text = String(value);\n    return '\"' + text.replace(/\"/g, '\"\"') + '\"';\n}\n\n// Waktu export diambil saat Function dijalankan\nconst exportDate = new Date();\n\n// Format timestamp: YYYY-MM-DD_HH-MM-SS\nconst pad = n => String(n).padStart(2, \"0\");\n\nconst exportTimestamp =\n    exportDate.getFullYear() + \"-\" +\n    pad(exportDate.getMonth() + 1) + \"-\" +\n    pad(exportDate.getDate()) + \"_\" +\n    pad(exportDate.getHours()) + \"-\" +\n    pad(exportDate.getMinutes()) + \"-\" +\n    pad(exportDate.getSeconds());\n\n// Membuat isi CSV\nconst header = columns.join(\",\");\n\nconst data = rows.map(row =>\n    columns.map(column => escapeCSV(row[column])).join(\",\")\n);\n\nconst csv = [header, ...data].join(\"\\r\\n\");\n\n// Menambahkan BOM agar kompatibel dengan Excel\nmsg.payload = \"\\uFEFF\" + csv;\n\n// Nama file berdasarkan waktu export\nmsg.headers = {\n    \"Content-Type\": \"text/csv; charset=utf-8\",\n    \"Content-Disposition\":\n        `attachment; filename=\"sensor_readings_${exportTimestamp}.csv\"`\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 480,
+        "wires": [
+            [
+                "5f9bba0dc70df635"
+            ]
+        ]
+    },
+    {
+        "id": "5f9bba0dc70df635",
+        "type": "http response",
+        "z": "d47681f5260d3e40",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 390,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "Mosquitto ESP32",
+        "broker": "10.130.199.240",
+        "port": "1883",
+        "clientid": "NodeRED_DHT22_Dashboard",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "46259d7d70255424",
+        "type": "websocket-listener",
+        "path": "/ws/sensors",
+        "wholemsg": "false"
+    },
+    {
         "id": "8d76b151b8ad1604",
         "type": "sqlitedb",
         "db": "C:\\Users\\Asus A1404\\.node-red\\sensor_history_fixed.db",
         "mode": "RW"
     },
     {
-        "id": "111730b2ab9f266b",
+        "id": "3b5d8f5aacb2ca64",
         "type": "global-config",
         "env": [],
         "modules": {

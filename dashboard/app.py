@@ -15,6 +15,92 @@ st.set_page_config(
     layout="wide"
 )
 
+# ==========================================
+# UI CUSTOMIZATION
+# ==========================================
+
+st.markdown("""
+<style>
+
+/* Main background */
+.stApp {
+    background-color: #F8FAFC;
+}
+
+/* Main content */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1450px;
+}
+
+/* Main title */
+h1 {
+    color: #0F172A;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+/* Section headings */
+h2, h3 {
+    color: #1E293B;
+    font-weight: 650;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+}
+
+/* Metric labels */
+div[data-testid="stMetricLabel"] {
+    color: #64748B;
+    font-weight: 500;
+}
+
+/* Metric values */
+div[data-testid="stMetricValue"] {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+/* Dataframe */
+div[data-testid="stDataFrame"] {
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Expander */
+div[data-testid="stExpander"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #F1F5F9;
+}
+
+/* Divider */
+hr {
+    border-color: #E2E8F0;
+}
+
+/* Download button */
+div.stDownloadButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 DATA_PATH = Path("data/sensor_readings_final_processed.csv")
 
 # Nama kolom dataset
@@ -264,7 +350,11 @@ fig_temp = px.line(
         "Suhu (°C)": "Suhu (°C)",
         "Sensor": "Sensor"
     },
-    title="Perubahan Suhu DHT22-A dan DHT22-B terhadap Waktu"
+    title="Perubahan Suhu DHT22-A dan DHT22-B terhadap Waktu",
+    color_discrete_map={
+        "DHT22-A": "#2563EB",
+        "DHT22-B": "#EA580C"
+   }
 )
 
 fig_temp.update_layout(
@@ -315,7 +405,11 @@ fig_humidity = px.line(
         "Kelembapan (%RH)": "Kelembapan (%RH)",
         "Sensor": "Sensor"
     },
-    title="Perubahan Kelembapan DHT22-A dan DHT22-B terhadap Waktu"
+    title="Perubahan Kelembapan DHT22-A dan DHT22-B terhadap Waktu",
+    color_discrete_map={
+            "DHT22-A": "#2563EB",
+            "DHT22-B": "#EA580C"
+    }
 )
 
 fig_humidity.update_layout(
@@ -470,7 +564,11 @@ with bar_col1:
         y="Rata-rata Suhu (°C)",
         color="Sensor",
         text_auto=".2f",
-        title="Rata-rata Suhu"
+        title="Rata-rata Suhu",
+        color_discrete_map={
+            "DHT22-A": "#2563EB",
+            "DHT22-B": "#EA580C"
+        }
     )
 
     fig_mean_temp.update_layout(
@@ -499,7 +597,11 @@ with bar_col2:
         y="Rata-rata Kelembapan (%RH)",
         color="Sensor",
         text_auto=".2f",
-        title="Rata-rata Kelembapan"
+        title="Rata-rata Kelembapan",
+        color_discrete_map={
+            "DHT22-A": "#2563EB",
+            "DHT22-B": "#EA580C"
+        }
     )
 
     fig_mean_humidity.update_layout(

@@ -159,23 +159,23 @@ st.markdown(
     """
 )
 
-st.markdown("## Penempatan dan Fungsi Sensor")
+st.markdown("### Penempatan dan Fungsi Sensor")
 
-col_a, col_b = st.columns(2)
+col_a, col_b = st.columns(2, gap="small")
 
 with col_a:
     st.markdown("""
     <div style="
         background-color: #EFF6FF;
-        padding: 18px;
-        border-radius: 12px;
-        border-left: 5px solid #2563EB;
-        min-height: 150px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border-left: 4px solid #2563EB;
+        min-height: 105px;
     ">
-        <h4 style="color: #1D4ED8; margin-top: 0;">
+        <h5 style="color: #1D4ED8; margin: 0 0 6px 0;">
             DHT22-A — Dinding
-        </h4>
-        <p style="color: #1E3A8A; font-size: 14px;">
+        </h5>
+        <p style="color: #1E3A8A; font-size: 12px; margin: 0;">
             Mengukur suhu dan kelembapan relatif (RH)
             di area dinding berjamur yang berbatasan
             dengan kamar mandi.
@@ -187,15 +187,15 @@ with col_b:
     st.markdown("""
     <div style="
         background-color: #FFF7ED;
-        padding: 18px;
-        border-radius: 12px;
-        border-left: 5px solid #EA580C;
-        min-height: 150px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border-left: 4px solid #EA580C;
+        min-height: 105px;
     ">
-        <h4 style="color: #C2410C; margin-top: 0;">
+        <h5 style="color: #C2410C; margin: 0 0 6px 0;">
             DHT22-B — Referensi
-        </h4>
-        <p style="color: #7C2D12; font-size: 14px;">
+        </h5>
+        <p style="color: #7C2D12; font-size: 12px; margin: 0;">
             Mengukur suhu dan kelembapan relatif (RH)
             udara umum di tengah kamar sebagai pembanding.
         </p>

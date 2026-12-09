@@ -155,11 +155,11 @@ st.title("🌡️ DHT22 Sensor Comparison Dashboard")
 st.markdown(
     """
     Dashboard analisis perbandingan hasil pembacaan
-    sensor DHT22-A dan DHT22-B.
+    sensor DHT22-A (Dinding) dan DHT22-B (Referensi).
     """
 )
 
-st.markdown("### Penempatan dan Fungsi Sensor")
+st.markdown("#### Penempatan dan Fungsi Sensor")
 
 col_a, col_b = st.columns(2, gap="small")
 
@@ -173,7 +173,7 @@ with col_a:
         min-height: 105px;
     ">
         <h5 style="color: #1D4ED8; margin: 0 0 6px 0;">
-            DHT22-A — Dinding
+            DHT22-A (Dinding)
         </h5>
         <p style="color: #1E3A8A; font-size: 12px; margin: 0;">
             Mengukur suhu dan kelembapan relatif (RH)
@@ -193,7 +193,7 @@ with col_b:
         min-height: 105px;
     ">
         <h5 style="color: #C2410C; margin: 0 0 6px 0;">
-            DHT22-B — Referensi
+            DHT22-B (Referensi) 
         </h5>
         <p style="color: #7C2D12; font-size: 12px; margin: 0;">
             Mengukur suhu dan kelembapan relatif (RH)
@@ -301,11 +301,11 @@ with col1:
 
 with col2:
     st.metric(
-        "Rata-rata Suhu DHT22-B",
+        "Rata-rata Suhu DHT22-B (Referensi)",
         f"{mean_temp_b:.2f} °C",
         help=(
             "Mean atau rata-rata seluruh pembacaan suhu "
-            "DHT22-B pada rentang waktu yang dipilih."
+            "DHT22-B (Referensi) pada rentang waktu yang dipilih."
         )
     )
 
@@ -315,7 +315,7 @@ with col3:
         f"{diff_temp:+.2f} °C",
         help=(
             "Rata-rata suhu DHT22-A (Dinding) dikurangi rata-rata "
-            "suhu DHT22-B. Nilai positif berarti rata-rata "
+            "suhu DHT22-B (Referensi). Nilai positif berarti rata-rata "
             "pembacaan A lebih tinggi daripada B."
         )
     )
@@ -324,7 +324,7 @@ col4, col5, col6 = st.columns(3)
 
 with col4:
     st.metric(
-        "Rata-rata Kelembapan DHT22-A",
+        "Rata-rata Kelembapan DHT22-A (Dinding)",
         f"{mean_humidity_a:.2f} %RH",
         help=(
             "Mean atau rata-rata seluruh pembacaan "
@@ -334,7 +334,7 @@ with col4:
 
 with col5:
     st.metric(
-        "Rata-rata Kelembapan DHT22-B",
+        "Rata-rata Kelembapan DHT22-B (Referensi)",
         f"{mean_humidity_b:.2f} %RH",
         help=(
             "Mean atau rata-rata seluruh pembacaan "
@@ -483,7 +483,7 @@ st.subheader("Analisis Selisih Pembacaan Sensor")
 st.markdown(
     """
     Grafik berikut memperlihatkan selisih pembacaan pada setiap
-    timestamp dengan rumus **DHT22-A − DHT22-B**.
+    timestamp dengan rumus **DHT22-A (Dinding) − DHT22-B (Referensi)**.
     Garis nol digunakan sebagai titik acuan perbandingan.
     """
 )
@@ -516,7 +516,7 @@ fig_diff_temp.add_hline(
 )
 
 fig_diff_temp.update_layout(
-    title="Selisih Pembacaan Suhu DHT22-A dan DHT22-B",
+    title="Selisih Pembacaan Suhu DHT22-A (Dinding) dan DHT22-B (Referensi)",
     xaxis_title="Waktu",
     yaxis_title="Selisih Suhu (°C)",
     hovermode="x unified"
@@ -560,7 +560,7 @@ fig_diff_humidity.add_hline(
 )
 
 fig_diff_humidity.update_layout(
-    title="Selisih Pembacaan Kelembapan DHT22-A dan DHT22-B",
+    title="Selisih Pembacaan Kelembapan DHT22-A (Dinding) dan DHT22-B (Referensi)",
     xaxis_title="Waktu",
     yaxis_title="Selisih Kelembapan (%RH)",
     hovermode="x unified"
@@ -589,7 +589,7 @@ st.subheader("Perbandingan Rata-rata Pembacaan")
 st.markdown(
     """
     Grafik batang berikut membandingkan nilai rata-rata
-    pembacaan DHT22-A dan DHT22-B secara langsung.
+    pembacaan DHT22-A (Dinding) dan DHT22-B (Referensi) secara langsung.
     """
 )
 
@@ -597,7 +597,7 @@ bar_col1, bar_col2 = st.columns(2)
 
 with bar_col1:
     mean_temp_data = pd.DataFrame({
-        "Sensor": ["DHT22-A", "DHT22-B"],
+        "Sensor": ["DHT22-A (Dinding)", "DHT22-B (Referensi)"],
         "Rata-rata Suhu (°C)": [
             mean_temp_a,
             mean_temp_b
@@ -612,7 +612,7 @@ with bar_col1:
         text_auto=".2f",
         title="Rata-rata Suhu",
         color_discrete_map={
-            "DHT22-A (Dinding)": "#2563EB",
+            "DHT22-A (Dinding)": "#1B5DEC",
             "DHT22-B (Referensi)": "#EA580C"
         }
     )
@@ -630,7 +630,7 @@ with bar_col1:
 
 with bar_col2:
     mean_humidity_data = pd.DataFrame({
-        "Sensor": ["DHT22-A", "DHT22-B"],
+        "Sensor": ["DHT22-A (Dinding)", "DHT22-B (Referensi)"],
         "Rata-rata Kelembapan (%RH)": [
             mean_humidity_a,
             mean_humidity_b
@@ -645,7 +645,7 @@ with bar_col2:
         text_auto=".2f",
         title="Rata-rata Kelembapan",
         color_discrete_map={
-            "DHT22-A (Dinding)": "#2563EB",
+            "DHT22-A (Dinding)": "#1F61F0",
             "DHT22-B (Referensi)": "#EA580C"
         }
     )
@@ -677,10 +677,10 @@ st.caption(
 
 statistics = pd.DataFrame({
     "Parameter": [
-        "Suhu DHT22-A",
-        "Suhu DHT22-B",
-        "Kelembapan DHT22-A",
-        "Kelembapan DHT22-B"
+        "Suhu DHT22-A (Dinding)",
+        "Suhu DHT22-B (Referensi)",
+        "Kelembapan DHT22-A (Dinding)",
+        "Kelembapan DHT22-B (Referensi)"
     ],
     "Mean": [
         filtered_df[COL_A_TEMP].mean(),
@@ -745,11 +745,11 @@ st.markdown("**Ringkasan Selisih Rata-rata**")
 
 comparison_summary = pd.DataFrame({
     "Parameter": ["Suhu", "Kelembapan"],
-    "Rata-rata DHT22-A": [
+    "Rata-rata DHT22-A (Dinding)": [
         mean_temp_a,
         mean_humidity_a
     ],
-    "Rata-rata DHT22-B": [
+    "Rata-rata DHT22-B (Referensi)": [
         mean_temp_b,
         mean_humidity_b
     ],

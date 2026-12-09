@@ -159,6 +159,51 @@ st.markdown(
     """
 )
 
+st.markdown("## Penempatan dan Fungsi Sensor")
+
+col_a, col_b = st.columns(2)
+
+with col_a:
+    st.markdown("""
+    <div style="
+        background-color: #EFF6FF;
+        padding: 18px;
+        border-radius: 12px;
+        border-left: 5px solid #2563EB;
+        min-height: 150px;
+    ">
+        <h4 style="color: #1D4ED8; margin-top: 0;">
+            DHT22-A — Dinding
+        </h4>
+        <p style="color: #1E3A8A; font-size: 14px;">
+            Mengukur suhu dan kelembapan relatif (RH)
+            di area dinding berjamur yang berbatasan
+            dengan kamar mandi.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col_b:
+    st.markdown("""
+    <div style="
+        background-color: #FFF7ED;
+        padding: 18px;
+        border-radius: 12px;
+        border-left: 5px solid #EA580C;
+        min-height: 150px;
+    ">
+        <h4 style="color: #C2410C; margin-top: 0;">
+            DHT22-B — Referensi
+        </h4>
+        <p style="color: #7C2D12; font-size: 14px;">
+            Mengukur suhu dan kelembapan relatif (RH)
+            udara umum di tengah kamar sebagai pembanding.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+st.markdown("")
+
 st.divider()
 
 if not DATA_PATH.exists():
@@ -246,11 +291,11 @@ col1, col2, col3 = st.columns(3)
 
 with col1:
     st.metric(
-        "Rata-rata Suhu DHT22-A",
+        "Rata-rata Suhu DHT22-A (Dinding)",
         f"{mean_temp_a:.2f} °C",
         help=(
             "Mean atau rata-rata seluruh pembacaan suhu "
-            "DHT22-A pada rentang waktu yang dipilih."
+            "DHT22-A (Dinding) pada rentang waktu yang dipilih."
         )
     )
 
@@ -269,7 +314,7 @@ with col3:
         "Selisih Rata-rata Suhu (A - B)",
         f"{diff_temp:+.2f} °C",
         help=(
-            "Rata-rata suhu DHT22-A dikurangi rata-rata "
+            "Rata-rata suhu DHT22-A (Dinding) dikurangi rata-rata "
             "suhu DHT22-B. Nilai positif berarti rata-rata "
             "pembacaan A lebih tinggi daripada B."
         )
@@ -283,7 +328,7 @@ with col4:
         f"{mean_humidity_a:.2f} %RH",
         help=(
             "Mean atau rata-rata seluruh pembacaan "
-            "kelembapan relatif DHT22-A."
+            "kelembapan relatif DHT22-A (Dinding)."
         )
     )
 
@@ -293,7 +338,7 @@ with col5:
         f"{mean_humidity_b:.2f} %RH",
         help=(
             "Mean atau rata-rata seluruh pembacaan "
-            "kelembapan relatif DHT22-B."
+            "kelembapan relatif DHT22-B (Referensi)."
         )
     )
 
@@ -302,14 +347,14 @@ with col6:
         "Selisih Rata-rata Kelembapan (A - B)",
         f"{diff_humidity:+.2f} %RH",
         help=(
-            "Rata-rata kelembapan DHT22-A dikurangi "
-            "rata-rata kelembapan DHT22-B. Nilai positif "
+            "Rata-rata kelembapan DHT22-A (Dinding) dikurangi "
+            "rata-rata kelembapan DHT22-B (Referensi). Nilai positif "
             "berarti rata-rata pembacaan A lebih tinggi."
         )
     )
 
 st.caption(
-    "Arah selisih menggunakan rumus DHT22-A dikurangi DHT22-B. "
+    "Arah selisih menggunakan rumus DHT22-A (Dinding) dikurangi DHT22-B (Referensi). "
     "Satuan selisih kelembapan adalah percentage points (%RH)."
 )
 
@@ -336,8 +381,8 @@ temp_chart = filtered_df[
 )
 
 temp_chart["Sensor"] = temp_chart["Sensor"].map({
-    COL_A_TEMP: "DHT22-A",
-    COL_B_TEMP: "DHT22-B"
+    COL_A_TEMP: "DHT22-A (Dinding)",
+    COL_B_TEMP: "DHT22-B (Referensi)"
 })
 
 fig_temp = px.line(
@@ -351,10 +396,10 @@ fig_temp = px.line(
         "Suhu (°C)": "Suhu (°C)",
         "Sensor": "Sensor"
     },
-    title="Perubahan Suhu DHT22-A dan DHT22-B terhadap Waktu",
+    title="Perubahan Suhu DHT22-A (Dinding) dan DHT22-B (Referensi) terhadap Waktu",
     color_discrete_map={
-        "DHT22-A": "#2563EB",
-        "DHT22-B": "#EA580C"
+        "DHT22-A (Dinding)": "#2563EB",
+        "DHT22-B (Referensi)": "#EA580C"
    }
 )
 
@@ -391,8 +436,8 @@ humidity_chart = filtered_df[
 )
 
 humidity_chart["Sensor"] = humidity_chart["Sensor"].map({
-    COL_A_HUMIDITY: "DHT22-A",
-    COL_B_HUMIDITY: "DHT22-B"
+    COL_A_HUMIDITY: "DHT22-A (Dinding)",
+    COL_B_HUMIDITY: "DHT22-B (Referensi)"
 })
 
 fig_humidity = px.line(
@@ -406,10 +451,10 @@ fig_humidity = px.line(
         "Kelembapan (%RH)": "Kelembapan (%RH)",
         "Sensor": "Sensor"
     },
-    title="Perubahan Kelembapan DHT22-A dan DHT22-B terhadap Waktu",
+    title="Perubahan Kelembapan DHT22-A (Dinding) dan DHT22-B (Referensi) terhadap Waktu",
     color_discrete_map={
-            "DHT22-A": "#2563EB",
-            "DHT22-B": "#EA580C"
+            "DHT22-A (Dinding)": "#2563EB",
+            "DHT22-B (Referensi)": "#EA580C"
     }
 )
 
@@ -567,8 +612,8 @@ with bar_col1:
         text_auto=".2f",
         title="Rata-rata Suhu",
         color_discrete_map={
-            "DHT22-A": "#2563EB",
-            "DHT22-B": "#EA580C"
+            "DHT22-A (Dinding)": "#2563EB",
+            "DHT22-B (Referensi)": "#EA580C"
         }
     )
 
@@ -600,8 +645,8 @@ with bar_col2:
         text_auto=".2f",
         title="Rata-rata Kelembapan",
         color_discrete_map={
-            "DHT22-A": "#2563EB",
-            "DHT22-B": "#EA580C"
+            "DHT22-A (Dinding)": "#2563EB",
+            "DHT22-B (Referensi)": "#EA580C"
         }
     )
 

@@ -101,7 +101,8 @@ div.stDownloadButton > button {
 </style>
 """, unsafe_allow_html=True)
 
-DATA_PATH = Path("data/sensor_readings_final_processed.csv")
+BASE_DIR = Path(__file__).resolve().parent
+DATA_PATH = BASE_DIR / "data" / "sensor_readings_final_processed.csv"
 
 # Nama kolom dataset
 COL_A_HUMIDITY = "sensor/dhtA/kelembaban"
